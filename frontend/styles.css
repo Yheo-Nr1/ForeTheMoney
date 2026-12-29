@@ -20,6 +20,24 @@ body {
     color: var(--color-charcoal);
 }
 
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin: 1rem auto;
+    background-color: var(--color-white);
+    border: 1px solid #d5ddd0;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: calc(100% - 10rem);
+}
+
+.site-nav-logo {
+    height: 30px;
+    width: auto;
+}
+
 .basic-form {
     display: flex;
     flex-direction: column;
