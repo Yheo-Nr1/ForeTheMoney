@@ -8,6 +8,12 @@ class SiteNav extends HTMLElement {
                 <button id="sign-out-button" class="sign-out-button">Sign Out</button>
             </nav>
         `;
+
+        if (this.hasAttribute('hide-sign-out')) {
+            this.querySelector('#sign-out-button').remove();
+            return;
+        }
+
         document.querySelector('#sign-out-button').addEventListener('click', async (event) => {
             if (signOutPending) {
                 return;
