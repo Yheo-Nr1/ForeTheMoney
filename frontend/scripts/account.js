@@ -56,6 +56,10 @@ async function submitChangedFields(profile) {
         },
         body: JSON.stringify(profile)
     });
+    if (response.status === 401) {
+        window.location.href = '/login';
+        return;
+    }
     if (!response.ok) {
         throw new Error(`Failed to update account information: ${response.status}`);
     }
@@ -66,7 +70,7 @@ function setEditingProfile(editing) {
     document.querySelector('#account-editable-info').hidden = !editing;
     document.querySelector('#edit-profile-button').hidden = editing;
     document.querySelector('#account-non-editable-info').hidden = editing;
-    document.querySelector('#change-password-button').hidden = !editing;
+    // document.querySelector('#change-password-button').hidden = !editing;
 }
 
 loadAccount();
@@ -112,6 +116,9 @@ document.querySelector('#account-editable-info').addEventListener('submit', asyn
             const user = await submitChangedFields({
                 email, first_name: firstName, last_name: lastName
             });
+            if (!user) {
+                return; // session expired; already redirecting to login
+            }
             updateAccountInfo(user);
             setEditingProfile(false);
         } catch (error) {
@@ -124,11 +131,11 @@ document.querySelector('#account-editable-info').addEventListener('submit', asyn
     }
 });
 
-// Start change password functionality
-document.querySelector('#change-password-button').addEventListener('click', () => {
-    const button = document.getElementById('change-password-button');
-    button.hidden = true;
-    const changePasswordForm = document.getElementById('change-password-form');
-    changePasswordForm.hidden = false;
-    // TODO: complete the functionality if password data is entered
-});
+// // Start change password functionality
+// document.querySelector('#change-password-button').addEventListener('click', () => {
+//     const button = document.getElementById('change-password-button');
+//     button.hidden = true;
+//     const changePasswordForm = document.getElementById('change-password-form');
+//     changePasswordForm.hidden = false;
+//     // TODO: complete the functionality if password data is entered
+// });
