@@ -75,7 +75,19 @@ saves refresh the displayed profile; failed saves keep edits visible with an
 error message. `/auth/update` remains the bearer-token endpoint for API clients.
 
 ## Testing
-Run backend tests with `cd backend && ../.venv/bin/python -m pytest`.
+Install the test dependencies and the test browser once, from the repository root
+with the virtual environment active:
+
+```bash
+pip install -r backend/requirements-dev.txt
+playwright install chromium
+```
+
+Run backend tests with `cd backend && ../.venv/bin/python -m pytest`. This
+includes the end-to-end sign-in and session tests in
+`backend/tests/test_e2e.py`, which start their own server with a temporary
+SQLite database (PostgreSQL and a running app are not needed). They are reported
+as skipped if Playwright is not installed.
 Run frontend regression tests from the repository root with
 `node --test frontend/tests/*.test.js`.
 
