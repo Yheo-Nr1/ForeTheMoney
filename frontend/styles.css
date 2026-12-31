@@ -1,0 +1,144 @@
+:root {
+    --color-green: #165b33;
+    --color-gold: #f4b400;
+    --color-coral: #ff5a36;
+    --color-cream: #f9f8f3;
+    --color-white: #ffffff;
+    --color-charcoal: #1c2520;
+    --color-slate: #66736b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Playfair Display, serif;
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin: 1rem auto;
+    background-color: var(--color-white);
+    border: 1px solid #d5ddd0;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: calc(100% - 10rem);
+}
+
+.site-nav-logo {
+    height: 30px;
+    width: auto;
+}
+
+.basic-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    padding: 2rem;
+    gap: 0.5rem;
+    margin: 2rem auto;
+    background-color: var(--color-white);
+    border: 1px solid #d5ddd0;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: calc(100% - 2rem);
+}
+
+.edit-profile-form {
+    flex-direction: column;
+    max-width: 400px;
+    gap: 0.5rem;
+    margin: auto;
+    background-color: var(--color-white);
+    width: calc(100% - 2rem);
+}
+
+.edit-profile-form:not([hidden]) {
+    display: flex;
+}
+
+.bottom-margin-1 {
+    margin-bottom: 1rem;
+}
+
+input, button {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+input {
+    color: var(--color-charcoal);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-slate);
+}
+
+button {
+    color: var(--color-white);
+    background-color: var(--color-green);
+    border: 1px solid var(--color-green);
+    cursor: pointer;
+}
+
+input:focus-visible, button:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+}
+
+#change-password-button {
+    max-width: 400px;
+    width: calc(100% - 2rem);
+    margin: auto;
+}
+
+.error-message {
+    color: var(--color-coral);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+/* Full-screen dimmed backdrop that spotlights a centered form card. */
+.overlay:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(28, 37, 32, 0.6);
+}
+
+.overlay .basic-form {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .error-message.shake {
+        animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25%, 75% { transform: translateX(-6px); }
+        50% { transform: translateX(6px); }
+    }
+}
+
+@media (max-width: 600px) {
+    .site-nav {
+        width: calc(100% - 2rem);
+        padding: 0.75rem 1rem;
+    }
+
+    .site-nav-logo {
+        height: auto;
+        width: 60%;
+    }
+}
