@@ -96,6 +96,41 @@ def test_registered_user_wrong_password(client: TestClient):
     assert response_wrong_password.json() == {"detail": "Invalid credentials"}
 
 
+@pytest.mark.parametrize("password", ["p" * 73, "🔒" * 19])
+def test_passwords_over_bcrypt_byte_limit_are_invalid_credentials_for_both_login_routes(
+    client: TestClient, password: str
+):
+    register_test_user(client)
+
+    api_response = client.post(
+        "/auth/login", json={"email": TEST_EMAIL, "password": password}
+    )
+    browser_response = browser_login(client, password=password)
+
+    assert api_response.status_code == 401
+    assert api_response.json() == {"detail": "Invalid credentials"}
+    assert browser_response.status_code == 401
+    assert browser_response.json() == {"detail": "Invalid credentials"}
+
+
+@pytest.mark.parametrize("password", ["p" * 73, "🔒" * 19])
+def test_registration_rejects_passwords_over_bcrypt_byte_limit(
+    client: TestClient, password: str
+):
+    response = client.post(
+        "/auth/register",
+        json={
+            "email": TEST_EMAIL,
+            "password": password,
+            "first_name": "Test",
+            "last_name": "User",
+        },
+    )
+
+    assert response.status_code == 422
+    assert "72 UTF-8 bytes or fewer" in response.json()["detail"][0]["msg"]
+
+
 def test_bearer_login_still_returns_token_for_api_clients(client: TestClient):
     register_test_user(client)
 

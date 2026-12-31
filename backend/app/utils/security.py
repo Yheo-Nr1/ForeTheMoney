@@ -1,13 +1,22 @@
 import bcrypt
 import jwt
 
+BCRYPT_MAX_PASSWORD_BYTES = 72
+
+
 def hash_password(password: str) -> str:
+    password_bytes = password.encode('utf-8')
+    if len(password_bytes) > BCRYPT_MAX_PASSWORD_BYTES:
+        raise ValueError('Password must be 72 UTF-8 bytes or fewer')
     salt = bcrypt.gensalt()
-    hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
+    hashed = bcrypt.hashpw(password_bytes, salt)
     return hashed.decode('utf-8')
 
 def verify_password(plaintext: str, hashed: str) -> bool:
-    return bcrypt.checkpw(plaintext.encode('utf-8'), hashed.encode('utf-8'))
+    password_bytes = plaintext.encode('utf-8')
+    if len(password_bytes) > BCRYPT_MAX_PASSWORD_BYTES:
+        return False
+    return bcrypt.checkpw(password_bytes, hashed.encode('utf-8'))
 
 def create_jwt_token(data: dict, key: str, algorithm: str = "HS256") -> str:
     encoded_jwt = jwt.encode(data, key, algorithm=algorithm)

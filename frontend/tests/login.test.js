@@ -91,6 +91,21 @@ test('invalid credentials show the credential error', async () => {
     );
 });
 
+test('a password over bcrypt’s byte limit shows the normal credential error', async () => {
+    const password = '🔒'.repeat(19);
+    let sentPassword;
+    const { getElement } = await setup(async (_url, options) => {
+        sentPassword = JSON.parse(options.body).password;
+        return { status: 401, ok: false };
+    });
+    getElement('password').value = password;
+
+    await submit(getElement);
+
+    assert.equal(sentPassword, password);
+    assert.equal(getElement('login-error').textContent, 'Email or password are incorrect. Please try again.');
+});
+
 test('server failures show a server error', async () => {
     const { getElement } = await setup(async () => ({ status: 503, ok: false }));
 

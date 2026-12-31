@@ -1,4 +1,6 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
+
+from app.utils.security import BCRYPT_MAX_PASSWORD_BYTES
 
 # UserCreate
 class UserCreate(BaseModel):
@@ -6,6 +8,13 @@ class UserCreate(BaseModel):
     password: str
     first_name: str
     last_name: str
+
+    @field_validator("password")
+    @classmethod
+    def password_fits_bcrypt(cls, value: str) -> str:
+        if len(value.encode("utf-8")) > BCRYPT_MAX_PASSWORD_BYTES:
+            raise ValueError("Password must be 72 UTF-8 bytes or fewer")
+        return value
     
 # UserUpdate
 class UserUpdate(BaseModel):
