@@ -130,3 +130,15 @@ input:focus-visible, button:focus-visible {
         50% { transform: translateX(6px); }
     }
 }
+
+@media (max-width: 600px) {
+    .site-nav {
+        width: calc(100% - 2rem);
+        padding: 0.75rem 1rem;
+    }
+
+    .site-nav-logo {
+        height: auto;
+        width: 60%;
+    }
+}
