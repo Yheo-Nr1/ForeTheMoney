@@ -1,9 +1,6 @@
-let signOutPending = false;
-
 class SiteNav extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-        // TODO: Finish this setup for no silet errors
             <div hidden id="sign-out-error" class="overlay">
                 <div class="basic-form" role="alertdialog" aria-modal="true" aria-labelledby="sign-out-error-title" aria-describedby="sign-out-error-message">
                     <h2 id="sign-out-error-title">Unable to sign out</h2>
@@ -22,14 +19,20 @@ class SiteNav extends HTMLElement {
             return;
         }
 
-        document.querySelector('#sign-out-button').addEventListener('click', async (event) => {
+        const signOutButton = this.querySelector('#sign-out-button');
+        const signOutError = this.querySelector('#sign-out-error');
+        const retryButton = this.querySelector('#retry-sign-out');
+        let signOutPending = false;
+
+        const signOut = async () => {
             if (signOutPending) {
                 return;
             }
 
             signOutPending = true;
-            document.querySelector('#sign-out-button').disabled = true;
-            document.querySelector('#sign-out-error').hidden = true;
+            signOutButton.disabled = true;
+            retryButton.disabled = true;
+            let signedOut = false;
 
             try {
                 const response = await fetch('/auth/session/logout', {
@@ -39,24 +42,26 @@ class SiteNav extends HTMLElement {
                     }
                 });
 
-                if (response.ok) {
-                    window.location.href = '/login';
-                    return;
-                } else {
-                    console.error(`Failed to sign out: ${response.status}`);
-                    document.querySelector('#sign-out-error').hidden = false;
+                if (!response.ok) {
+                    throw new Error(`Failed to sign out: ${response.status}`);
                 }
+                window.location.href = '/login';
+                signedOut = true;
             } catch (error) {
                 console.error(error);
-                document.querySelector('#sign-out-error').hidden = false;
+                signOutError.hidden = false;
             } finally {
-                signOutPending = false;
-                document.querySelector('#sign-out-button').disabled = false;
-                if (response && response.ok) {
-                    document.querySelector('#sign-out-error').hidden = true;
+                if (!signedOut) {
+                    signOutPending = false;
+                    signOutButton.disabled = false;
+                    retryButton.disabled = false;
+                    retryButton.focus();
                 }
             }
-        });
+        };
+
+        signOutButton.addEventListener('click', signOut);
+        retryButton.addEventListener('click', signOut);
     }
 }
 
